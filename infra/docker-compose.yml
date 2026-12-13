@@ -1,0 +1,112 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-netra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME}
+      POSTGRES_DB: ${POSTGRES_DB:-netra}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-netra} -d ${POSTGRES_DB:-netra}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - netra_internal
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - netra_internal
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-netra}:${POSTGRES_PASSWORD:-CHANGE_ME}@postgres:5432/${POSTGRES_DB:-netra}
+      VALKEY_URL: redis://valkey:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    networks:
+      - netra_internal
+
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    networks:
+      - netra_internal
+
+  # Optional local AI draft service (disabled by default; enable via: docker compose --profile ai up -d)
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    profiles: ["ai"]
+    restart: unless-stopped
+    command:
+      - "--model"
+      - "${AI_MODEL_PATH:-/models/qwen3-1.7b-instruct-q4.gguf}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--ctx-size"
+      - "2048"
+      - "--threads"
+      - "2"
+    volumes:
+      - ../models:/models:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 3G
+    networks:
+      - netra_internal
+
+  # Optional self-hosted ntfy for UnifiedPush (enable only after device validation: --profile push)
+  ntfy:
+    image: binwiederhier/ntfy:v2.11.0
+    profiles: ["push"]
+    restart: unless-stopped
+    command: ["serve"]
+    volumes:
+      - ntfy_cache:/var/cache/ntfy
+    networks:
+      - netra_internal
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+  ntfy_cache:
+
+networks:
+  netra_internal:
+    driver: bridge

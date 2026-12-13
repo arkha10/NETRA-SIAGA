@@ -1,0 +1,52 @@
+{
+  "label": "SIMULASI",
+  "note": "Synthetic demo accounts created by `python -m app.seed`. Not real residents or real home coordinates.",
+  "community": {
+    "name": "[SIMULASI] Komunitas Siaga Lereng Pakem",
+    "invite_code": "SIMULASI-MERAPI-01",
+    "province_name": "DI YOGYAKARTA",
+    "city_name": "SLEMAN",
+    "district_name": "PAKEM",
+    "default_helper_radius_m": 3000
+  },
+  "accounts": {
+    "coordinator": {
+      "username": "koordinator_simulasi",
+      "password": "SimulasiPassword123!",
+      "role": "coordinator"
+    },
+    "blind_user": {
+      "username": "warga_netra_simulasi",
+      "password": "SimulasiPassword123!",
+      "role": "blind_user"
+    },
+    "helper_verified_1": {
+      "username": "relawan_sari_simulasi",
+      "password": "SimulasiPassword123!",
+      "role": "helper"
+    },
+    "helper_verified_2": {
+      "username": "relawan_dimas_simulasi",
+      "password": "SimulasiPassword123!",
+      "role": "helper"
+    },
+    "helper_pending": {
+      "username": "calon_relawan_simulasi",
+      "password": "SimulasiPassword123!",
+      "role": "helper"
+    }
+  },
+  "sample_sos_create_payload": {
+    "latitude": -7.665,
+    "longitude": 110.421,
+    "location_accuracy_m": 20,
+    "location_source": "gps_current",
+    "assistance_tags": ["sighted_guidance", "walking_assistance"],
+    "user_note": "[SIMULASI] Membutuhkan pendamping menuju titik kumpul Balai Desa.",
+    "consent": {
+      "share_precise_location_with_assigned_helpers": true,
+      "notify_trusted_contacts": true
+    },
+    "idempotency_key": "simulasi-sos-0001"
+  }
+}

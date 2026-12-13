@@ -1,38 +1,38 @@
 # NETRA SIAGA
 
-Aplikasi Android-first (Flutter) untuk **pelatihan kesiapsiagaan dan bantuan
-evakuasi berbasis komunitas** bagi penyandang tunanetra. Proyek untuk
-**MAGMA API Hackathon 2026** (PVMBG/ESDM).
+Pelatihan kesiapsiagaan Orientasi & Mobilitas (O&M) dan bantuan evakuasi berbasis komunitas untuk penyandang tunanetra, dengan konteks geohazard resmi dari **MAGMA Indonesia, PVMBG** (MAGMA API Hackathon 2026).
 
-Satu codebase dengan beberapa peran (mode):
+> **Disclaimer:** NETRA SIAGA bukan kanal peringatan resmi PVMBG, Badan Geologi, maupun Kementerian ESDM. Data MAGMA ditampilkan apa adanya dan tidak pernah dimodifikasi.
 
-- **Warga Tunanetra** — onboarding aksesibilitas, home 4 aksi besar, latihan
-  (audio/haptic), rute latihan yang di-validasi manusia, SOS, dan kontak
-  tepercaya.
-- **Penolong Komunitas** — profi + verifikasi, ketersediaan, inbox permintaan,
-  accept → en-route → arrived → complete, lokasi presisi hanya setelah accept.
-- **Koordinator** — (minimal) ringkasan komunitas, antrean verifikasi penolong,
-  SOS aktif.
+Satu codebase monorepo dengan beberapa peran (mode):
 
-## Struktur monorepo
+- **Warga Tunanetra** — onboarding aksesibilitas bersuara, home 4 aksi besar, latihan (audio/haptic), rute latihan yang di-validasi manusia, SOS, kontak tepercaya. Navigasi **voice-first** dengan asisten AI (mock) yang bereaksi terhadap input suara.
+- **Penolong Komunitas** — profi + verifikasi, ketersediaan, inbox permintaan, accept → en-route → arrived → complete, lokasi presisi hanya setelah accept.
+- **Koordinator** — (minimal) ringkasan komunitas, antrean verifikasi penolong, SOS aktif.
+
+## Branch & Monorepo Layout
+
+- `1_mobile`: Aplikasi mobile Flutter Android-first & aksesibilitas TalkBack + asisten suara (Agent 1).
+- `2_backend`: Backend FastAPI, PostgreSQL/PostGIS, Valkey, MAGMA OPEN API v2 adapter, SOS atomic dispatch, WebSocket realtime, optional local AI draft service, Docker Compose + Caddy HTTPS, dan kontrak OpenAPI (Agent 2).
 
 ```text
 apps/
-  mobile/   # Flutter app (Agent 1) — repo ini
+  mobile/   # Flutter app (Agent 1)
 packages/
-  api_contracts/   # DTO bersama mobile ↔ backend (Agent 2)
+  api_contracts/   # DTO bersama mobile ↔ backend
+services/
+  api/             # Backend FastAPI (Agent 2)
+infra/             # Docker Compose, Caddy, deploy scripts
+docs/              # openapi.json, deployment, security, dependency reports
 ```
-
-> Backend (FastAPI/MAGMA/AI) dikerjakan Agent 2. Aplikasi mobile berjalan
-> penuh dengan **mode mock** (data SIMULASI) sampai backend tersedia.
-> **Tidak ada kredensial MAGMA** di sisi client.
 
 ## Persyaratan build
 
 - Flutter 3.27.4+ (stable), Dart 3.6+
-- Android SDK (platform 35, build-tools 35.0.0) + JDK 17
+- Android SDK (platform 36, build-tools 36.0.0) + JDK 17
+- Backend: Python 3 + `uv`
 
-## Menjalankan
+## Menjalankan Mobile
 
 ```bash
 cd apps/mobile
@@ -40,7 +40,9 @@ flutter pub get
 flutter run                  # pilih perangkat/emulator Android
 ```
 
-Untuk menunjuk backend NETRA SIAGA (branch `2_backend`, FastAPI):
+Tanpa `API_BASE_URL`, aplikasi memakai `MockApiClient` (mode demo, data SIMULASI).
+
+Untuk menunjuk backend (lihat Quick Start Backend di bawah):
 
 ```bash
 # Emulator Android (localhost host machine):
@@ -53,23 +55,26 @@ flutter run --dart-define=API_BASE_URL=http://<IP-LAN>:8000
 flutter build apk --release --dart-define=API_BASE_URL=http://<IP-LAN>:8000
 ```
 
-Tanpa `API_BASE_URL`, aplikasi memakai `MockApiClient` (mode demo, data SIMULASI).
+## Quick Start (Backend)
 
-### Catatan integrasi backend
-- Klien mobile **tidak pernah** berbicara langsung ke MAGMA; semua lewat backend.
-- `HttpApiClient` (lib/core/api/http_api_client.dart) memakai `dio`, mengirim
-  `Authorization: Bearer <access_token>`, dan melakukan **auto-provision
-  akun demo** (`demo_blind` / `demo_helper` + password deterministik) saat
-  pertama kali tersambung — jadi aplikasi voice-first tetap bisa langsung
-  terhubung tanpa layar login manual. Token disimpan di `SharedPreferences`
-  (secure storage Android adalah tindak lanjut).
-- Mapping kontrak disesuaikan dengan `docs/openapi.json` (branch `2_backend`):
-  state SOS (`created/queued/notified → open`, `en_route`, dsb.),
-  accessibility (`audio_rate/haptic_enabled`), trusted contact
-  (`contact_name/contact_channel/relationship_label`), helper
-  (`availability`/`verification_status`), dan training (`lesson_json`).
-- WebSocket realtime (`/api/v1/ws`) belum disambungkan (stream kosong); UI
-  menyegarkan status via `GET /sos/{id}`.
+```bash
+cd services/api
+uv sync
+cp ../../.env.example .env
+uv run alembic upgrade head
+uv run python -m app.seed
+uv run uvicorn app.main:app --reload --port 8000
+```
+
+Uji backend: `cd services/api && uv run pytest -v`
+
+## Asisten AI (Mock, on-device)
+
+Aplikasi mobile menyertakan **`MockAiAssistant`** (`apps/mobile/lib/core/ai/mock_ai_assistant.dart`) yang membuat demo terasa seperti memiliki AI: ia memberi respons kontekstual Bahasa Indonesia setelah "berpikir" singkat ketika pengguna memberi input suara. Ini berdiri di posisi service AI backend opsional (Agent 2, F-15) dan:
+
+- tidak pernah memalsukan data kebencanaan resmi;
+- tidak pernah memutuskan tindakan evakuasi;
+- tidak pernah membocorkan lokasi sensitif.
 
 ## Test
 
@@ -79,9 +84,7 @@ flutter analyze
 flutter test
 ```
 
-Cakupan test saat ini: state machine SOS (mock), idempotency, kontak,
-stream realtime, prioritas TTS, penyimpanan offline (outbox/cache), dan widget
-tombol aksi.
+Cakupan test mobile: state machine SOS (mock), idempotency, kontak, stream realtime, prioritas TTS, penyimpanan offline (outbox/cache), parser perintah suara, asisten AI mock, dan widget tombol aksi.
 
 ## Build APK
 
@@ -93,22 +96,25 @@ flutter build apk --release   # perlu signing (lihat catatan di bawah)
 
 Output: `build/app/outputs/flutter-apk/app-debug.apk` / `app-release.apk`.
 
-> **Catatan signing:** untuk demo hackathon, gunakan `app-debug.apk`
-> (auto-signed debug) atau buat keystore sendiri; jangan commit keystore.
+> **Catatan signing:** untuk demo hackathon, gunakan `app-debug.apk` (auto-signed debug) atau buat keystore sendiri; jangan commit keystore.
 
-## Mode demo
+## Shared Contracts
 
-Semua data contoh adalah sintetis dan **berlabel SIMULASI**. Flow demo utama:
-1. Pilih peran **Warga Tunanetra** → Atur kecepatan TTS + getaran.
-2. Dari home: **Mulai Latihan** → buka modul → mainkan langkah dengan audio.
-3. **Latihan Rute Saya** → buka rute tervalidasi → panduan landmark.
-4. **Minta Bantuan Sekarang** → konfirmasi → status SOS (timeline).
-5. Ganti peran **Penolong Komunitas** → Terima → Menuju → Tiba → Selesai.
-6. **Koordinator** → lihat ringkasan dan verifikasi.
+- OpenAPI 3.1 schema: `packages/api_contracts/openapi.json` (mirror di `docs/openapi.json`)
+- WebSocket event contracts: `packages/api_contracts/websocket_events.json`
+- Synthetic `SIMULASI` demo accounts & fixtures: `packages/api_contracts/seed_demo_fixtures.json`
+
+## Dokumentasi Backend
+
+- Deployment & backup runbook: `docs/deployment.md`
+- Security & compliance controls: `docs/security.md`
+- Dependency vulnerability scan: `docs/pip_audit_report.md`
+- Open-source licenses & notices: `docs/THIRD_PARTY_NOTICES.md` dan `docs/BACKEND_DEPENDENCIES.md`
 
 ## Privasi & kepatuhan
 
 - Tidak menyimpan/display koordinat rumah pengguna ke publik.
 - SOS offline tidak pernah diklaim terkirim (`pending_offline`).
 - Semua data MAGMA wajib memuat atribusi sumber + timestamp (backend).
+- Tidak ada kredensial MAGMA di sisi client maupun di repo (`.env.example` hanya berisi placeholder).
 - Bukan kanal peringatan resmi PVMBG.
