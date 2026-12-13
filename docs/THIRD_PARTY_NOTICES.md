@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Licenses (NETRA SIAGA)
 
-This file records all third-party runtime libraries, infrastructure software, optional AI components, and external data sources used by the NETRA SIAGA backend (`2_backend`). Mobile dependencies from Agent 1 (`MOBILE_DEPENDENCIES.md`) are merged here upon branch integration.
+This file records all third-party runtime libraries, infrastructure software, optional AI components, and external data sources used by the NETRA SIAGA backend (`2_backend`). Mobile dependencies from mobile app (`MOBILE_DEPENDENCIES.md`) are merged here upon branch integration.
 
 ## 1. Backend Python Runtime Libraries
 See [BACKEND_DEPENDENCIES.md](BACKEND_DEPENDENCIES.md) for exact pinned versions from `services/api/uv.lock`. All runtime packages use permissive open-source licenses (MIT, BSD-3-Clause, Apache-2.0) or LGPL-3.0 (`psycopg`).

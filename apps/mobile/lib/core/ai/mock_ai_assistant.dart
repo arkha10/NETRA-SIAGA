@@ -18,7 +18,7 @@ class AiAssistantReply {
 ///
 /// The hackathon MVP must demonstrate an AI assistant that reacts to voice
 /// input without requiring a deployed model. This service stands in for the
-/// optional backend AI content service (Agent 2, F-15) by producing contextual,
+/// optional backend AI content service (backend, F-15) by producing contextual,
 /// Indonesian replies after a short "thinking" delay. It is deterministic and
 /// safe: it never fabricates official hazard data, never decides evacuation
 /// actions, and never reveals sensitive location details.

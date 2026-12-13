@@ -1,4 +1,4 @@
-# NETRA SIAGA Shared API Contracts (Agent 1 <-> Agent 2)
+# NETRA SIAGA Shared API Contracts (mobile app <-> backend)
 
 This package holds the canonical API contracts exported directly from `services/api` (branch `2_backend`) so `apps/mobile` (branch `1_mobile`) can build and test against exact DTOs without guessing field names.
 

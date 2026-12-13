@@ -15,7 +15,7 @@ import 'speech/speech_recognition_service.dart';
 import 'voice/voice_assistant_controller.dart';
 import 'voice/voice_assistant_state.dart';
 
-/// Single source of the repository. Backed by mock until Agent 2's backend
+/// Single source of the repository. Backed by mock until backend's backend
 /// is available. Never returns a MAGMA-direct client.
 final apiRepositoryProvider = Provider<ApiRepository>((ref) {
   if (AppConfig.useMockApi) {

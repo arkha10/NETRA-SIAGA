@@ -1,7 +1,7 @@
-# MOBILE_DEPENDENCIES.md — NETRA SIAGA (Agent 1)
+# MOBILE_DEPENDENCIES.md — NETRA SIAGA 
 
 Versi yang tercantum adalah versi terkunci dari `apps/mobile/pubspec.lock`
-(Flutter 3.27.4, Dart 3.6.2). Daftar ini diserahkan ke Agent 2 untuk
+(Flutter 3.27.4, Dart 3.6.2). Daftar ini diserahkan ke backend untuk
 digabungkan ke `THIRD_PARTY_NOTICES.md` bersama dependency backend.
 **Lisensi di bawah adalah lisensi yang diketahui; audit final wajib diverifikasi
 terhadap versi terkunci di pub.dev/sebelum rilis.**
@@ -41,9 +41,9 @@ terhadap versi terkunci di pub.dev/sebelum rilis.**
 - **Peta:** `flutter_map` + layer WMS publik `pmbgi:*`. Tidak memakai Firebase,
   Google Maps SDK, Mapbox hosted, atau tile provider berbayar.
 - **Notifikasi:** tanpa FCM; realtime via WebSocket (backend), push ke opsional
-  (ntfy/UnifiedPush) dikerjakan Agent 2.
+  (ntfy/UnifiedPush) dikerjakan backend.
 - **Tidak ada kredensial MAGMA** di aplikasi. Semua panggilan MAGMA lewat
-  backend (Agent 2). Repo ini bebas rahasia.
+  backend . Repo ini bebas rahasia.
 
 ## Catatan TTS/audio
 

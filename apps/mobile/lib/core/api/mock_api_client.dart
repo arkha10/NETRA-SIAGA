@@ -8,7 +8,7 @@ import 'api_repository.dart';
 /// URL is configured. All data is synthetic and labelled SIMULASI.
 ///
 /// This lets the whole blind/helper/coordinator flow be exercised and tested
-/// before Agent 2's backend is ready.
+/// before backend's backend is ready.
 class MockApiClient implements ApiRepository {
   MockApiClient() {
     _seed();

@@ -1,4 +1,4 @@
-"""Seeds synthetic SIMULASI demo data for Agent 1 and end-to-end hackathon demonstrations."""
+"""Seeds synthetic SIMULASI demo data for mobile app and end-to-end hackathon demonstrations."""
 
 import asyncio
 from datetime import timedelta

@@ -1,8 +1,8 @@
 /// Shared API contracts for NETRA SIAGA.
 ///
 /// These DTOs and enums are the mobile<->backend contract. They are kept
-/// pure-Dart so both the Flutter app (Agent 1) and the FastAPI backend
-/// (Agent 2) can consume them without pulling in UI dependencies.
+/// pure-Dart so both the Flutter app  and the FastAPI backend
+///  can consume them without pulling in UI dependencies.
 library;
 
 export 'src/models/accessibility_profile.dart';

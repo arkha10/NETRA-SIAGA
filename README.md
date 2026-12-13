@@ -12,16 +12,16 @@ Satu codebase monorepo dengan beberapa peran (mode):
 
 ## Branch & Monorepo Layout
 
-- `1_mobile`: Aplikasi mobile Flutter Android-first & aksesibilitas TalkBack + asisten suara (Agent 1).
-- `2_backend`: Backend FastAPI, PostgreSQL/PostGIS, Valkey, MAGMA OPEN API v2 adapter, SOS atomic dispatch, WebSocket realtime, optional local AI draft service, Docker Compose + Caddy HTTPS, dan kontrak OpenAPI (Agent 2).
+- `1_mobile`: Aplikasi mobile Flutter Android-first & aksesibilitas TalkBack + asisten suara .
+- `2_backend`: Backend FastAPI, PostgreSQL/PostGIS, Valkey, MAGMA OPEN API v2 adapter, SOS atomic dispatch, WebSocket realtime, optional local AI draft service, Docker Compose + Caddy HTTPS, dan kontrak OpenAPI .
 
 ```text
 apps/
-  mobile/   # Flutter app (Agent 1)
+  mobile/   # Flutter app 
 packages/
   api_contracts/   # DTO bersama mobile ↔ backend
 services/
-  api/             # Backend FastAPI (Agent 2)
+  api/             # Backend FastAPI 
 infra/             # Docker Compose, Caddy, deploy scripts
 docs/              # openapi.json, deployment, security, dependency reports
 ```
@@ -70,7 +70,7 @@ Uji backend: `cd services/api && uv run pytest -v`
 
 ## Asisten AI (Mock, on-device)
 
-Aplikasi mobile menyertakan **`MockAiAssistant`** (`apps/mobile/lib/core/ai/mock_ai_assistant.dart`) yang membuat demo terasa seperti memiliki AI: ia memberi respons kontekstual Bahasa Indonesia setelah "berpikir" singkat ketika pengguna memberi input suara. Ini berdiri di posisi service AI backend opsional (Agent 2, F-15) dan:
+Aplikasi mobile menyertakan **`MockAiAssistant`** (`apps/mobile/lib/core/ai/mock_ai_assistant.dart`) yang membuat demo terasa seperti memiliki AI: ia memberi respons kontekstual Bahasa Indonesia setelah "berpikir" singkat ketika pengguna memberi input suara. Ini berdiri di posisi service AI backend opsional (backend, F-15) dan:
 
 - tidak pernah memalsukan data kebencanaan resmi;
 - tidak pernah memutuskan tindakan evakuasi;

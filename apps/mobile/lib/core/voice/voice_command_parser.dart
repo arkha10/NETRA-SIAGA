@@ -26,7 +26,7 @@ class VoiceIntent {
 /// Lightweight rule-based intent parser for Indonesian voice commands.
 ///
 /// This is the offline fallback used in mock mode. When a backend AI
-/// assistant endpoint exists (Agent 2), the same intents can be produced by
+/// assistant endpoint exists , the same intents can be produced by
 /// the server; parsing stays a pure function so it is unit-testable.
 class VoiceCommandParser {
   /// Returns a [VoiceIntent] for spoken [text].

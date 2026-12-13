@@ -52,7 +52,7 @@ class RealtimeEvent {
 }
 
 /// The full contract the mobile UI consumes. In mock mode this is backed by
-/// `MockApiClient`; otherwise by the NETRA SIAGA backend (Agent 2).
+/// `MockApiClient`; otherwise by the NETRA SIAGA backend .
 /// The mobile app never talks to MAGMA directly.
 abstract class ApiRepository {
   bool get isMock;

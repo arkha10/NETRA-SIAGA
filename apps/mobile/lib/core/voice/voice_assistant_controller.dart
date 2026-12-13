@@ -26,7 +26,7 @@ class VoiceAssistantController extends StateNotifier<VoiceAssistantState> {
   VoiceAssistantController({
     required SpeechService speech,
     required SpeechRecognitionService stt,
-    // `api` is reserved for backend AI-assistant integration (Agent 2).
+    // `api` is reserved for backend AI-assistant integration .
     // ignore: unused_element_parameter
     ApiRepository? api,
     required SessionController session,

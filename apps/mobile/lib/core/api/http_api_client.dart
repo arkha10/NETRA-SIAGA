@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'api_repository.dart';
 
 /// Dio-based implementation of [ApiRepository] that talks to the NETRA SIAGA
-/// backend (Agent 2, FastAPI). All requests go through this backend — never
+/// backend (backend, FastAPI). All requests go through this backend — never
 /// directly to MAGMA.
 ///
 /// Authentication: the backend requires `username`+`password` (register/login)
