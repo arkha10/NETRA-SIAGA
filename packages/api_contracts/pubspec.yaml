@@ -1,0 +1,13 @@
+name: api_contracts
+description: >-
+  Shared DTOs and enum contracts between NETRA SIAGA mobile (Agent 1)
+  and backend (Agent 2). Pure Dart — no Flutter dependency.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.24.0
