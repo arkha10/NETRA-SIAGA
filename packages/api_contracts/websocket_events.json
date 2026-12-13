@@ -1,0 +1,76 @@
+{
+  "websocket_url": "/api/v1/ws?token=<access_jwt>",
+  "heartbeat": {
+    "client_send": "ping",
+    "server_reply": "pong"
+  },
+  "envelope_schema": {
+    "event_id": "uuid-v4",
+    "event_type": "string",
+    "occurred_at": "ISO-8601 UTC",
+    "community_id": "uuid-v4",
+    "resource_id": "uuid-v4",
+    "payload": {}
+  },
+  "events": {
+    "sos.created": {
+      "recipients": ["community_coordinators", "opted_in_trusted_contacts"],
+      "payload": {
+        "request_id": "uuid",
+        "state": "queued | notified",
+        "coarse_area_label": "PAKEM"
+      }
+    },
+    "sos.helper_notified": {
+      "recipients": ["matched_verified_available_helpers"],
+      "privacy_note": "Never contains precise latitude or longitude before acceptance.",
+      "payload": {
+        "request_id": "uuid",
+        "coarse_area_label": "PAKEM",
+        "approximate_distance_band": "250 - 500 m",
+        "assistance_tags": ["sighted_guidance", "walking_assistance"]
+      }
+    },
+    "sos.accepted": {
+      "recipients": ["requester"],
+      "payload": {
+        "request_id": "uuid",
+        "state": "accepted",
+        "helper_user_id": "uuid",
+        "helper_display_name": "[SIMULASI] Sari (Tetangga Relawan 1)"
+      }
+    },
+    "sos.en_route": {
+      "recipients": ["requester"],
+      "payload": { "request_id": "uuid", "state": "en_route", "helper_user_id": "uuid" }
+    },
+    "sos.arrived": {
+      "recipients": ["requester"],
+      "payload": { "request_id": "uuid", "state": "arrived", "helper_user_id": "uuid" }
+    },
+    "sos.assistance_confirmed": {
+      "recipients": ["requester", "assigned_helper"],
+      "payload": { "request_id": "uuid", "state": "assistance_confirmed" }
+    },
+    "sos.completed": {
+      "recipients": ["requester"],
+      "payload": { "request_id": "uuid", "state": "completed", "helper_user_id": "uuid" }
+    },
+    "sos.cancelled": {
+      "recipients": ["requester", "assigned_helper"],
+      "payload": { "request_id": "uuid", "state": "cancelled" }
+    },
+    "sos.escalated": {
+      "recipients": ["community_coordinators", "requester"],
+      "payload": { "request_id": "uuid", "state": "escalated" }
+    },
+    "sos.reassigned": {
+      "recipients": ["requester"],
+      "payload": { "request_id": "uuid", "state": "reassigned" }
+    },
+    "helper.availability_changed": {
+      "recipients": ["community_coordinators"],
+      "payload": { "helper_user_id": "uuid", "availability": "available | unavailable" }
+    }
+  }
+}

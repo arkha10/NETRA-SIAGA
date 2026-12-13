@@ -1,0 +1,41 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+info_api*
+*.pem
+*.key
+*.crt
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.dump
+
+# AI model weights and voice packs (keep out of git; document license and checksum)
+*.gguf
+*.onnx
+*.bin
+models/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
